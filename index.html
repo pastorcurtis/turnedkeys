@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turned Keys | Salliece McCain, Associate Realtor</title>
+<meta name="description" content="Salliece McCain — The agent you can bet the house on. Expert real estate services for buyers, sellers, and investors in Detroit, MI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TURNED KEYS — SOVEREIGN DESIGN SYSTEM
+   Salliece McCain, Associate Realtor
+   ═══════════════════════════════════════════ */
+
+:root {
+  /* Primary Palette — Royal Blue Dynasty */
+  --primary: #1B3BF5;
+  --primary-deep: #0F2BC4;
+  --primary-glow: #4A64FF;
+  --primary-mist: #E8ECFF;
+
+  /* Neutral Architecture */
+  --white: #FFFFFF;
+  --ivory: #FAFBFF;
+  --cloud: #F0F2FA;
+  --silver: #B8BDD6;
+  --slate: #5A6080;
+  --charcoal: #2A2D3E;
+  --midnight: #12142A;
+
+  /* Accent — Periwinkle Haze */
+  --accent: #8BA7D6;
+  --accent-light: #C5D4F0;
+  --accent-wash: #EDF2FC;
+
+  /* Gold Touch */
+  --gold: #C9A84C;
+  --gold-soft: #E8D9A0;
+
+  /* Typography Scale */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+
+  /* Spacing Rhythm */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+  --space-2xl: 8rem;
+
+  /* Transitions */
+  --ease-sovereign: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration: 0.6s;
+}
+
+/* ── Reset & Foundation ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background: var(--white);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ── Utility ── */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: var(--space-xs);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--midnight);
+  line-height: 1.2;
+  margin-bottom: var(--space-sm);
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--slate);
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity var(--duration) var(--ease-sovereign),
+              transform var(--duration) var(--ease-sovereign);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity var(--duration) var(--ease-sovereign),
+              transform var(--duration) var(--ease-sovereign);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity var(--duration) var(--ease-sovereign),
+              transform var(--duration) var(--ease-sovereign);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ═══════════════════════════════════════════
+   HEADER — Commanding Navigation
+   ═══════════════════════════════════════════ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: var(--space-sm) 0;
+  transition: all 0.4s var(--ease-sovereign);
+  background: transparent;
+}
+
+.header.scrolled {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 30px rgba(27,59,245,0.08);
+  padding: 0.7rem 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+}
+
+.logo-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--white);
+  position: relative;
+  z-index: 1;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--midnight);
+  letter-spacing: -0.02em;
+}
+
+.header.scrolled .logo-text { color: var(--midnight); }
+.header:not(.scrolled) .logo-text { color: var(--white); }
+.header:not(.scrolled) .logo-icon { background: var(--white); }
+.header:not(.scrolled) .logo-icon svg { fill: var(--primary); }
+
+.nav { display: flex; align-items: center; gap: var(--space-md); }
+
+.nav-links {
+  display: flex;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  position: relative;
+  padding: 0.25rem 0;
+  transition: color 0.3s;
+}
+
+.header:not(.scrolled) .nav-links a { color: rgba(255,255,255,0.9); }
+.header:not(.scrolled) .nav-links a:hover { color: var(--white); }
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s var(--ease-sovereign);
+}
+
+.header:not(.scrolled) .nav-links a::after { background: var(--white); }
+
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+.nav-cta {
+  background: var(--primary);
+  color: var(--white) !important;
+  padding: 0.65rem 1.5rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.3s var(--ease-sovereign);
+  box-shadow: 0 4px 20px rgba(27,59,245,0.3);
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 30px rgba(27,59,245,0.4);
+  background: var(--primary-deep);
+}
+
+.header:not(.scrolled) .nav-cta {
+  background: var(--white);
+  color: var(--primary) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/* Mobile Menu */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--midnight);
+  transition: all 0.3s;
+  border-radius: 2px;
+}
+
+.header:not(.scrolled) .menu-toggle span { background: var(--white); }
+
+.menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* ═══════════════════════════════════════════
+   HERO — Cinematic First Impression
+   ═══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--midnight) 0%, #1a2260 40%, var(--primary) 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(27,59,245,0.3), transparent),
+    radial-gradient(ellipse 60% 80% at 20% 80%, rgba(139,167,214,0.15), transparent);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(to top, var(--white), transparent);
+  z-index: 2;
+}
+
+/* Geometric accent shapes */
+.hero-geo {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.07;
+  background: var(--white);
+}
+
+.hero-geo-1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+.hero-geo-2 { width: 300px; height: 300px; bottom: -50px; left: -100px; }
+.hero-geo-3 { width: 150px; height: 150px; top: 30%; left: 10%; opacity: 0.04; }
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  padding-top: 100px;
+}
+
+.hero-text { animation: slideInLeft 1s var(--ease-sovereign) 0.3s both; }
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-md);
+}
+
+.hero-tag-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: var(--space-sm);
+  letter-spacing: -0.02em;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent-light);
+}
+
+.hero-quote {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: var(--space-md);
+  font-weight: 400;
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--white);
+  color: var(--primary);
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.4s var(--ease-sovereign);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+
+.btn-primary svg { width: 16px; height: 16px; }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--white);
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  transition: all 0.4s var(--ease-sovereign);
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.6);
+  transform: translateY(-2px);
+}
+
+.hero-image {
+  position: relative;
+  animation: slideInRight 1s var(--ease-sovereign) 0.5s both;
+}
+
+.hero-image-frame {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+  aspect-ratio: 3/4;
+  max-height: 560px;
+  background: linear-gradient(135deg, var(--accent), var(--primary-glow));
+}
+
+.hero-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Placeholder silhouette when no image */
+.hero-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.hero-image-placeholder svg {
+  width: 80px;
+  height: 80px;
+  opacity: 0.4;
+}
+
+.hero-image-accent {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.15;
+  filter: blur(30px);
+}
+
+.hero-stats {
+  position: absolute;
+  bottom: -30px;
+  left: -30px;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  display: flex;
+  gap: 1.5rem;
+  z-index: 4;
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat-number {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 0.7rem;
+  color: var(--slate);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════
+   SERVICES — Specialized Offerings
+   ═══════════════════════════════════════════ */
+.services {
+  padding: var(--space-2xl) 0;
+  background: var(--white);
+}
+
+.services-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.services-header .section-subtitle { margin: 0 auto; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.service-card {
+  position: relative;
+  background: var(--ivory);
+  border-radius: 20px;
+  padding: var(--space-lg) var(--space-md);
+  transition: all 0.5s var(--ease-sovereign);
+  overflow: hidden;
+  border: 1px solid transparent;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-glow));
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(27,59,245,0.1);
+  border-color: var(--primary-mist);
+}
+
+.service-card:hover::before { opacity: 1; }
+
+.service-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--primary-mist);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+  transition: all 0.4s;
+}
+
+.service-card:hover .service-icon {
+  background: var(--primary);
+}
+
+.service-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: var(--primary);
+  transition: fill 0.4s;
+}
+
+.service-card:hover .service-icon svg { fill: var(--white); }
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--midnight);
+  margin-bottom: 0.5rem;
+}
+
+.service-card .service-tagline {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: var(--space-sm);
+  letter-spacing: 0.02em;
+}
+
+.service-card p {
+  font-size: 0.95rem;
+  color: var(--slate);
+  line-height: 1.8;
+}
+
+.service-card .service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: var(--space-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  transition: gap 0.3s;
+}
+
+.service-card:hover .service-link { gap: 0.75rem; }
+
+.service-link svg { width: 16px; height: 16px; fill: var(--primary); }
+
+/* ═══════════════════════════════════════════
+   DIFFERENCE — Why Choose Me
+   ═══════════════════════════════════════════ */
+.difference {
+  padding: var(--space-2xl) 0;
+  background: var(--ivory);
+  position: relative;
+  overflow: hidden;
+}
+
+.difference::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--primary-mist) 0%, transparent 70%);
+  opacity: 0.5;
+  transform: translate(-50%, -50%);
+}
+
+.difference-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+  position: relative;
+}
+
+.difference-content { position: relative; }
+
+.difference-content .section-subtitle { margin-bottom: var(--space-lg); }
+
+.diff-points { display: flex; flex-direction: column; gap: var(--space-md); }
+
+.diff-point {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+}
+
+.diff-point-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: var(--primary);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diff-point-icon svg { width: 22px; height: 22px; fill: var(--white); }
+
+.diff-point h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--midnight);
+  margin-bottom: 4px;
+}
+
+.diff-point p {
+  font-size: 0.9rem;
+  color: var(--slate);
+  line-height: 1.7;
+}
+
+.difference-visual {
+  position: relative;
+}
+
+.diff-image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.diff-image-card {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--accent-light), var(--primary-mist));
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diff-image-card:first-child { grid-row: span 2; aspect-ratio: auto; }
+
+.diff-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.diff-image-card .placeholder-text {
+  font-size: 0.75rem;
+  color: var(--primary);
+  font-weight: 500;
+  opacity: 0.6;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════ */
+.testimonials {
+  padding: var(--space-2xl) 0;
+  background: var(--white);
+}
+
+.testimonials-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.testimonials-header .section-subtitle { margin: 0 auto; }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.testimonial-card {
+  background: var(--ivory);
+  border-radius: 20px;
+  padding: var(--space-md);
+  position: relative;
+  border: 1px solid var(--cloud);
+  transition: all 0.4s var(--ease-sovereign);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(27,59,245,0.08);
+  border-color: var(--primary-mist);
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: var(--space-sm);
+}
+
+.testimonial-stars svg { width: 16px; height: 16px; fill: var(--gold); }
+
+.testimonial-card blockquote {
+  font-size: 0.95rem;
+  color: var(--charcoal);
+  line-height: 1.8;
+  margin-bottom: var(--space-md);
+  font-style: italic;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.testimonial-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-mist), var(--accent-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.testimonial-author-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--midnight);
+}
+
+.testimonial-author-role {
+  font-size: 0.75rem;
+  color: var(--slate);
+}
+
+/* ═══════════════════════════════════════════
+   NEWSLETTER / CTA SECTION
+   ═══════════════════════════════════════════ */
+.cta-section {
+  padding: var(--space-2xl) 0;
+  background: linear-gradient(135deg, var(--midnight) 0%, #1a2260 50%, var(--primary-deep) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 50% at 80% 20%, rgba(27,59,245,0.3), transparent),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(139,167,214,0.1), transparent);
+}
+
+.cta-inner {
+  position: relative;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta-inner .section-label { color: var(--gold-soft); }
+
+.cta-inner .section-title { color: var(--white); }
+
+.cta-inner .section-subtitle {
+  color: rgba(255,255,255,0.6);
+  margin: 0 auto var(--space-lg);
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 0.9rem 1.5rem;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.newsletter-form input::placeholder { color: rgba(255,255,255,0.4); }
+.newsletter-form input:focus {
+  border-color: var(--primary-glow);
+  background: rgba(255,255,255,0.12);
+}
+
+.newsletter-form button {
+  padding: 0.9rem 2rem;
+  background: var(--white);
+  color: var(--primary);
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s var(--ease-sovereign);
+  white-space: nowrap;
+}
+
+.newsletter-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255,255,255,0.2);
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+.footer {
+  background: var(--midnight);
+  color: rgba(255,255,255,0.6);
+  padding: var(--space-xl) 0 var(--space-md);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.footer-brand .logo-text { color: var(--white); }
+.footer-brand .logo-icon { background: var(--primary); }
+
+.footer-brand p {
+  margin-top: var(--space-sm);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  max-width: 280px;
+}
+
+.footer-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.5);
+  transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--white); }
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.footer-contact-item svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--primary-glow);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: var(--space-sm);
+}
+
+.footer-social {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-social:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+.footer-social svg { width: 18px; height: 18px; fill: rgba(255,255,255,0.7); }
+.footer-social:hover svg { fill: var(--white); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.footer-bottom a {
+  color: rgba(255,255,255,0.5);
+  transition: color 0.3s;
+}
+
+.footer-bottom a:hover { color: var(--white); }
+
+/* ═══════════════════════════════════════════
+   COLOR PALETTE PICKER (for client review)
+   ═══════════════════════════════════════════ */
+.palette-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 30px rgba(27,59,245,0.4);
+  z-index: 999;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.palette-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 40px rgba(27,59,245,0.5);
+}
+
+.palette-toggle svg { width: 24px; height: 24px; fill: var(--white); }
+
+.palette-panel {
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  z-index: 998;
+  width: 260px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  pointer-events: none;
+  transition: all 0.3s var(--ease-sovereign);
+  border: 1px solid var(--cloud);
+}
+
+.palette-panel.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+.palette-panel h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--midnight);
+  margin-bottom: 0.3rem;
+}
+
+.palette-panel p {
+  font-size: 0.75rem;
+  color: var(--slate);
+  margin-bottom: 1rem;
+}
+
+.palette-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.palette-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.palette-option:hover { background: var(--cloud); }
+.palette-option.active { border-color: var(--primary); background: var(--primary-mist); }
+
+.palette-swatches {
+  display: flex;
+  gap: 4px;
+}
+
+.palette-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.palette-option-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--midnight);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — Mobile Authority
+   ═══════════════════════════════════════════ */
+@media (max-width: 968px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; padding-top: 120px; }
+  .hero-text { order: 2; }
+  .hero-image { order: 1; max-width: 350px; margin: 0 auto; }
+  .hero-stats { position: relative; bottom: auto; left: auto; justify-content: center; margin-top: var(--space-md); }
+  .hero-actions { justify-content: center; }
+  .services-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+  .difference-layout { grid-template-columns: 1fr; }
+  .difference-visual { order: -1; }
+  .diff-image-grid { max-width: 400px; margin: 0 auto; }
+  .testimonials-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .newsletter-form { flex-direction: column; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .menu-toggle { display: flex; }
+
+  .nav-links.mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--white);
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+    z-index: 1000;
+  }
+
+  .nav-links.mobile-open a {
+    font-size: 1.5rem;
+    color: var(--midnight) !important;
+  }
+
+  .nav-cta { display: none; }
+
+  .hero { min-height: auto; padding: 140px 0 120px; }
+  .hero-image-frame { max-height: 400px; }
+  .hero-title { font-size: 2.2rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon" style="background:transparent; border-radius:0; overflow:visible;">
+        <img src="images/logo.png" alt="TurnedKeys Logo" style="width:44px; height:auto; position:relative; z-index:1;">
+      </div>
+      <span class="logo-text">TurnedKeys</span>
+    </a>
+
+    <nav class="nav">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#difference">About</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">Contact Me</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-geo hero-geo-1"></div>
+  <div class="hero-geo hero-geo-2"></div>
+  <div class="hero-geo hero-geo-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Robinson Realty &amp; Management Group
+      </div>
+      <h1 class="hero-title">Salliece<br><em>McCain</em></h1>
+      <p class="hero-quote">"The agent you can bet the house on!"</p>
+      <p class="hero-subtitle">Associate Realtor &bull; Detroit, MI</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">
+          View My Listings
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 10.975-11z"/></svg>
+        </a>
+        <a href="contact.html" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="hero-image-frame">
+        <img src="images/hero-salliece.png" alt="Salliece McCain, Associate Realtor" loading="eager">
+      </div>
+      <div class="hero-image-accent"></div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-number">100+</div>
+          <div class="hero-stat-label">Clients Served</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">$50M+</div>
+          <div class="hero-stat-label">In Sales</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">5.0</div>
+          <div class="hero-stat-label">Star Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <span class="section-label">Specialized Services</span>
+      <h2 class="section-title">Expert Guidance at Every Stage</h2>
+      <p class="section-subtitle">Whether buying, selling, or investing — data-driven solutions tailored to your unique goals.</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Buyers -->
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </div>
+        <img src="images/buyers.jpg" alt="Showing a Property" style="border-radius:12px; margin-bottom:1rem; aspect-ratio:3/4; object-fit:cover; max-height:220px; width:100%;">
+        <h3>Buyers</h3>
+        <p class="service-tagline">Find Your Ideal Property</p>
+        <p>As a buyer's agent, I help you understand market data to accomplish your purchase goals. My expertise in down payment assistance and negotiating ensures you take advantage of every cost saving available.</p>
+        <span class="service-link">
+          Learn More
+          <svg viewBox="0 0 24 24"><path d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 10.975-11z"/></svg>
+        </span>
+      </div>
+
+      <!-- Sellers -->
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+        </div>
+        <img src="images/sellers.jpg" alt="Meeting with Clients" style="border-radius:12px; margin-bottom:1rem; aspect-ratio:3/4; object-fit:cover; max-height:220px; width:100%;">
+        <h3>Sellers</h3>
+        <p class="service-tagline">Maximize Your Property's Value</p>
+        <p>Leverage my analytical expertise to determine the best strategies for maximizing your home's value. My skills paired with empathetic support make the selling process seamless and rewarding.</p>
+        <span class="service-link">
+          Learn More
+          <svg viewBox="0 0 24 24"><path d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 10.975-11z"/></svg>
+        </span>
+      </div>
+
+      <!-- Investors -->
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        </div>
+        <img src="images/investors.jpg" alt="Young Businessman" style="border-radius:12px; margin-bottom:1rem; aspect-ratio:3/4; object-fit:cover; max-height:220px; width:100%;">
+        <h3>Investors</h3>
+        <p class="service-tagline">Secure Your ROI</p>
+        <p>Comprehensive insights and market analysis to help you make informed investment decisions. My data-driven approach empowers you to maximize returns and identify obstacles before they impact your bottom line.</p>
+        <span class="service-link">
+          Learn More
+          <svg viewBox="0 0 24 24"><path d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 10.975-11z"/></svg>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DIFFERENCE ═══════════════ -->
+<section class="difference" id="difference">
+  <div class="container">
+    <div class="difference-layout">
+      <div class="difference-content reveal-left">
+        <span class="section-label">The Difference</span>
+        <h2 class="section-title">Why Choose Me?</h2>
+        <p class="section-subtitle">In today's market, you need data-driven solutions, expert guidance, and personalized support to accomplish your real estate goals.</p>
+
+        <div class="diff-points">
+          <div class="diff-point">
+            <div class="diff-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div>
+              <h4>Personalized Approach</h4>
+              <p>You have unique needs that call for empathy and active listening. The right agent seeks to serve, not sell — with a strategy tailored specifically to you.</p>
+            </div>
+          </div>
+
+          <div class="diff-point">
+            <div class="diff-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+            </div>
+            <div>
+              <h4>Market Insights</h4>
+              <p>Whether buying or selling, know the latest market trends BEFORE they cost you opportunities. I regularly update clients about changes that impact their success.</p>
+            </div>
+          </div>
+
+          <div class="diff-point">
+            <div class="diff-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+            </div>
+            <div>
+              <h4>Knowledge Broker</h4>
+              <p>Client education is foundational to my business. At every point of the process, I arm buyers and sellers with the information they need to choose what's best.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="difference-visual reveal-right">
+        <div class="diff-image-grid">
+          <div class="diff-image-card">
+            <img src="images/diff-1.jpeg" alt="Salliece McCain with clients">
+          </div>
+          <div class="diff-image-card">
+            <img src="images/sellers.jpg" alt="Client Meeting">
+          </div>
+          <div class="diff-image-card">
+            <img src="images/buyers.jpg" alt="Showing a Property">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <span class="section-label">Client Testimonials</span>
+      <h2 class="section-title">Success Stories</h2>
+      <p class="section-subtitle">Hear from the families and investors who trusted the process.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>"Salliece made the home buying process feel effortless. Her knowledge of the Detroit market and down payment assistance programs saved us thousands. Truly the agent you can bet the house on!"</blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JW</div>
+          <div>
+            <div class="testimonial-author-name">James W.</div>
+            <div class="testimonial-author-role">First-Time Homebuyer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>"We sold our property above asking price in just 12 days. Salliece's analytical approach and market strategy were exactly what we needed. She turned our uncertainty into confidence."</blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MT</div>
+          <div>
+            <div class="testimonial-author-name">Maria T.</div>
+            <div class="testimonial-author-role">Home Seller</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>"Salliece's data-driven investment insights helped me identify two properties with exceptional ROI potential. She doesn't just find houses — she finds opportunities."</blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">DL</div>
+          <div>
+            <div class="testimonial-author-name">Derek L.</div>
+            <div class="testimonial-author-role">Real Estate Investor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ NEWSLETTER CTA ═══════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <span class="section-label">Stay Updated</span>
+      <h2 class="section-title">Be The First to Know</h2>
+      <p class="section-subtitle">Get the latest market news, property listings, and insider insights delivered to your inbox.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed!'; this.querySelector('button').style.background='var(--gold)'; this.querySelector('button').style.color='var(--midnight)';">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M10 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm3 7v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a5 5 0 0 1 5-5h0a5 5 0 0 1 3 5zm5-3a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-3 0v-1A1.5 1.5 0 0 1 18 6zm-1 5v7a2 2 0 0 1-2 2h-1V11a3 3 0 0 1 3 0z"/></svg>
+          </div>
+          <span class="logo-text">TurnedKeys</span>
+        </div>
+        <p>Your trusted partner in Detroit real estate. Data-driven solutions for buyers, sellers, and investors.</p>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#difference">About</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Buyers</a></li>
+          <li><a href="#services">Sellers</a></li>
+          <li><a href="#services">Investors</a></li>
+          <li><a href="#">Home Search</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Get In Touch</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span>(313) 303-0933</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <a href="mailto:salliece@turnedkeys.com" style="color: rgba(255,255,255,0.6); transition: color 0.3s;">salliece@turnedkeys.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span>19120 Grand River Ave<br>Ste. 200, Detroit, MI 48223</span>
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/turnkeyce" class="footer-social" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/turnkeyce" class="footer-social" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@turnkeyce" class="footer-social" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2025 Salliece McCain. All rights reserved.</span>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════ COLOR PALETTE PICKER ═══════════════ -->
+<button class="palette-toggle" id="paletteToggle" aria-label="Color palette">
+  <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+</button>
+
+<div class="palette-panel" id="palettePanel">
+  <h4>Color Palette</h4>
+  <p>Preview different color schemes</p>
+  <div class="palette-options">
+    <div class="palette-option active" data-palette="royal-blue" onclick="setPalette('royal-blue')">
+      <div class="palette-swatches">
+        <div class="palette-swatch" style="background:#1B3BF5"></div>
+        <div class="palette-swatch" style="background:#12142A"></div>
+        <div class="palette-swatch" style="background:#8BA7D6"></div>
+        <div class="palette-swatch" style="background:#C9A84C"></div>
+      </div>
+      <span class="palette-option-name">Royal Blue (Current)</span>
+    </div>
+    <div class="palette-option" data-palette="emerald-gold" onclick="setPalette('emerald-gold')">
+      <div class="palette-swatches">
+        <div class="palette-swatch" style="background:#0D6B4F"></div>
+        <div class="palette-swatch" style="background:#0F1F1A"></div>
+        <div class="palette-swatch" style="background:#7FBFA8"></div>
+        <div class="palette-swatch" style="background:#D4A843"></div>
+      </div>
+      <span class="palette-option-name">Emerald & Gold</span>
+    </div>
+    <div class="palette-option" data-palette="midnight-rose" onclick="setPalette('midnight-rose')">
+      <div class="palette-swatches">
+        <div class="palette-swatch" style="background:#8B2252"></div>
+        <div class="palette-swatch" style="background:#1A0A12"></div>
+        <div class="palette-swatch" style="background:#D4899F"></div>
+        <div class="palette-swatch" style="background:#C9A84C"></div>
+      </div>
+      <span class="palette-option-name">Midnight Rose</span>
+    </div>
+    <div class="palette-option" data-palette="charcoal-copper" onclick="setPalette('charcoal-copper')">
+      <div class="palette-swatches">
+        <div class="palette-swatch" style="background:#B87333"></div>
+        <div class="palette-swatch" style="background:#1A1A1A"></div>
+        <div class="palette-swatch" style="background:#C9A87C"></div>
+        <div class="palette-swatch" style="background:#E8D5B7"></div>
+      </div>
+      <span class="palette-option-name">Charcoal & Copper</span>
+    </div>
+    <div class="palette-option" data-palette="ocean-slate" onclick="setPalette('ocean-slate')">
+      <div class="palette-swatches">
+        <div class="palette-swatch" style="background:#1A6B8A"></div>
+        <div class="palette-swatch" style="background:#0F1E26"></div>
+        <div class="palette-swatch" style="background:#7EB8CC"></div>
+        <div class="palette-swatch" style="background:#D4C097"></div>
+      </div>
+      <span class="palette-option-name">Ocean & Slate</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script>
+// ── Header scroll behavior ──
+const header = document.getElementById('header');
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  header.classList.toggle('scrolled', scrollY > 80);
+  lastScroll = scrollY;
+});
+
+// ── Mobile menu ──
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  menuToggle.classList.toggle('active');
+  navLinks.classList.toggle('mobile-open');
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    menuToggle.classList.remove('active');
+    navLinks.classList.remove('mobile-open');
+  });
+});
+
+// ── Scroll reveal ──
+const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// ── Color palette toggle ──
+const paletteToggle = document.getElementById('paletteToggle');
+const palettePanel = document.getElementById('palettePanel');
+
+paletteToggle.addEventListener('click', () => {
+  palettePanel.classList.toggle('open');
+});
+
+// Close palette when clicking outside
+document.addEventListener('click', (e) => {
+  if (!palettePanel.contains(e.target) && !paletteToggle.contains(e.target)) {
+    palettePanel.classList.remove('open');
+  }
+});
+
+// ── Palette switcher ──
+const palettes = {
+  'royal-blue': {
+    '--primary': '#1B3BF5', '--primary-deep': '#0F2BC4', '--primary-glow': '#4A64FF',
+    '--primary-mist': '#E8ECFF', '--accent': '#8BA7D6', '--accent-light': '#C5D4F0',
+    '--accent-wash': '#EDF2FC', '--midnight': '#12142A', '--gold': '#C9A84C', '--gold-soft': '#E8D9A0'
+  },
+  'emerald-gold': {
+    '--primary': '#0D6B4F', '--primary-deep': '#095C42', '--primary-glow': '#2E9B7A',
+    '--primary-mist': '#E0F5ED', '--accent': '#7FBFA8', '--accent-light': '#B5DDD0',
+    '--accent-wash': '#EDF8F4', '--midnight': '#0F1F1A', '--gold': '#D4A843', '--gold-soft': '#E8D9A0'
+  },
+  'midnight-rose': {
+    '--primary': '#8B2252', '--primary-deep': '#6E1A41', '--primary-glow': '#B84A7A',
+    '--primary-mist': '#F5E0EA', '--accent': '#D4899F', '--accent-light': '#E8B8C8',
+    '--accent-wash': '#FDF2F6', '--midnight': '#1A0A12', '--gold': '#C9A84C', '--gold-soft': '#E8D9A0'
+  },
+  'charcoal-copper': {
+    '--primary': '#B87333', '--primary-deep': '#9A5F28', '--primary-glow': '#D49555',
+    '--primary-mist': '#F5EDE4', '--accent': '#C9A87C', '--accent-light': '#DCC9A8',
+    '--accent-wash': '#FAF5EE', '--midnight': '#1A1A1A', '--gold': '#E8D5B7', '--gold-soft': '#F0E6D4'
+  },
+  'ocean-slate': {
+    '--primary': '#1A6B8A', '--primary-deep': '#14566F', '--primary-glow': '#3A9BBF',
+    '--primary-mist': '#E0F0F5', '--accent': '#7EB8CC', '--accent-light': '#B0D6E2',
+    '--accent-wash': '#EDF6F9', '--midnight': '#0F1E26', '--gold': '#D4C097', '--gold-soft': '#E8D9BD'
+  }
+};
+
+function setPalette(name) {
+  const vars = palettes[name];
+  if (!vars) return;
+  const root = document.documentElement;
+  Object.entries(vars).forEach(([prop, val]) => root.style.setProperty(prop, val));
+
+  document.querySelectorAll('.palette-option').forEach(opt => {
+    opt.classList.toggle('active', opt.dataset.palette === name);
+  });
+}
+
+// ── Smooth scroll for anchor links ──
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
